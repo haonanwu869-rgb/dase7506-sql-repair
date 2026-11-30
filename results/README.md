@@ -1,25 +1,33 @@
-# 固定版本结果与复现范围
+# Current results and reproduction scope
 
-`benchmark.json` 是冻结 v25-fast 的完整 240 题运行汇总；`original-audit.json` 是开发工作区对冻结输入和保存产物的检查结果。两者保留原内容，仅改变文件所在目录。
-
-| 记录 | 数值 |
+| Metric | Measured value |
 |---|---:|
-| 日期 | 2026-11-30（北京时间） |
-| 正确数 | 198/240 |
-| 准确率 | 82.50% |
-| 预测 | 69.692145200097 秒 |
-| 评分 | 71.51588379999157 秒 |
-| 合计 | 141.20802900008857 秒 |
-| 评分实例数 | 720 |
-| 与原 v25 相同的最终 SQL / 完整轨迹 | 240 / 240 |
-| 与原 v25 相同的训练 SQL / 完整轨迹 | 480 / 480 |
+| Correct official public test tasks | **198/240** |
+| Accuracy | **82.50%** |
+| Prediction plus scoring | **141.20802900008857 seconds** |
+| Prediction | 69.692145200097 seconds |
+| Scoring | 71.51588379999157 seconds |
+| Grading database instances | 720 |
+| Identical test SQL strings / complete traces relative to original v25 | 240 / 240 |
+| Identical training SQL strings / complete traces relative to original v25 | 480 / 480 |
+| Measurement date | November 30, 2026, Beijing time |
 
-原 v25 预测加评分 216.961099 秒。第一轮速度确认仍需 189.045926 秒；该较慢记录保留在开发工作区，没有删除。检查 CPU 拓扑后，用固定训练子集比较绑定方式，48 道训练题从 15.668479 秒降到 14.007874 秒，完整轨迹一致。之后固定四个物理核心的绑定，进行第二次也是最后一次完整计时，得到 141.208029 秒。不是多次同配置测试中挑选的最快记录。
+`benchmark.json` summarizes the frozen v25-fast run on all 240 official test tasks. `original-audit.json` records checks of frozen inputs and saved artifacts in the development workspace. Both files retain their original contents; only their location changed.
 
-这些记录没有被用于新的 SQL 规则、候选权重或阈值选择。无需再次执行测试来核验本仓库的文件哈希；运行 `scripts/check_release.py` 即可。`packaging-audit.json` 记录打包后的训练检查。
+## Measurement history
 
-经过导入依赖分析，只保留 v25 可达的 86 个继承代码/资源文件，保留文件均为原始字节；删除了五个未使用的旧实验模块，只增加显式 v25 入口、固定配置及可迁移启动器。正式 141.21 秒测量使用打包前同一实现，打包后的路径变化和文件精简通过训练行为检查；没有将打包检查冒充新的完整测试计时。
+The original v25 prediction and scoring took 216.961099 seconds. The first runtime verification took 189.045926 seconds; that slower record remains in the development workspace. After inspecting CPU topology, a fixed training subset was used to compare CPU placement. The same 48 training tasks took 15.668479 seconds and 14.007874 seconds, respectively, with identical complete traces. CPU placement on four separate physical cores was then fixed before the second and final full timing run, which took 141.208029 seconds. This was not the fastest result selected from repeated runs of the same configuration.
 
-为避免携带课程数据，本仓库没有包含逐题输入、预测 SQL、工具反馈、数据库或评分参考。摘要中的预测/评分 SHA-256 对应开发时保留的原始完整文件，不能仅凭摘要重新计算。`original-audit.json` 中的旧启动器和计划哈希也对应开发工作区，不是本包 `scripts/run.py` 的哈希；本包文件由根目录 `SHA256SUMS.json` 记录。
+These measurements were not used to select new SQL rules, candidate weights, or thresholds. Verifying release file hashes does not require another test run: use `scripts/check_release.py`. The training-only checks of the packaged release are recorded in `packaging-audit.json`.
 
-已有 Joint 权重的完整原始训练过程未随包提供，借鉴规则也有其作者原来的公开基准开发历史。这里不宣称整套继承系统从未接触过公开测试，或已经获得隐藏测试泛化保证。新增难负例选择器在官方训练集上拟合，后续速度优化没有重新训练。
+## What was verified after packaging
+
+Import dependency analysis retained 86 inherited code and asset files reachable from v25, with their original bytes intact, and removed five unused experimental modules. An explicit v25 entry point, fixed configuration, and portable launcher were added. The formal 141.21-second measurement used the same implementation before packaging. Relocation and pruning were checked against training behavior; these checks are not presented as a new full test timing run.
+
+The packaging audit confirms identical actions and final SQL for 480 training tasks when replaying saved training feedback, plus identical fresh official-tool rollouts on two training tasks. Documentation translations and ordering changes leave runtime code and weights unchanged.
+
+## Artifacts and limitations
+
+Per-task inputs, predicted SQL, tool observations, databases, and grading references are excluded to avoid redistributing course data. Prediction and score SHA-256 values in the summary identify the complete original files retained during development; those hashes cannot be recomputed from the summary alone. The older launcher and plan hashes in `original-audit.json` also refer to the development workspace, not this package's `scripts/run.py`. The root `SHA256SUMS.json` records the files in this release.
+
+The complete original training process for the inherited Joint weights was not supplied, and the reused rules have their author's prior public-benchmark development history. These results do not establish that the whole inherited system was never exposed to the public test benchmark, nor do they establish hidden-test generalization. The added hard-negative selector was fitted on the official training split; subsequent runtime optimization did not retrain it.

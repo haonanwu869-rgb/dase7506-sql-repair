@@ -1,24 +1,24 @@
-# 推送到个人 GitHub
+# Publishing to a personal GitHub repository
 
-本目录包含准备上传的代码与说明。不要在上层开发工作区执行 `git add .`，那里还有其他项目和大量历史实验。
+This directory contains the release code and documentation. Do not run `git add .` from the parent development workspace, which contains other projects and historical experiments.
 
-由于第三方来源的许可证尚未确认，建议先创建 **Private** 仓库。若要公开，先确认 `THIRD_PARTY_NOTICES.md` 所列来源的授权，并保留署名及来源记录。
+Review the source and license information in `THIRD_PARTY_NOTICES.md` before redistributing the package. Preserve the attribution and provenance records; the package does not grant a new license for third-party code.
 
-1. 在 GitHub 创建空仓库，例如 `dase7506-sql-repair`。不要勾选自动创建 README、LICENSE 或 `.gitignore`。
-2. 在终端进入本文件所在目录。
-3. 检查内容并提交。此目录若尚未初始化 Git，先运行初始化命令；整理好的目录已初始化时可以跳过。
+1. Create an empty GitHub repository, for example `dase7506-sql-repair`. Do not initialize it with an additional README, LICENSE, or `.gitignore`.
+2. Open a terminal in the directory containing this file.
+3. Check the files and create a commit. Run the initialization command only if this directory is not already a Git repository.
 
 ```powershell
 git init -b codex/v25-release
 git status --short
-# 已按 README 安装环境时，可再次执行本地检查：
+# After installing the environment as described in README.md:
 .\.venv\Scripts\python.exe scripts/check_release.py
 git add .
 git diff --cached --stat
 git commit -m "Package Joint v25 fast SQL repair agent"
 ```
 
-4. 把下面 URL 改成你刚创建的仓库地址，然后推送：
+4. Replace the URL below with the repository you created, then push:
 
 ```powershell
 git remote add origin https://github.com/YOUR_USERNAME/dase7506-sql-repair.git
@@ -26,8 +26,8 @@ git branch -M main
 git push -u origin main
 ```
 
-通过 GitHub 的正常登录流程认证，不要将 PAT、DeepSeek Key 或其他凭证写入源码、URL、README 或配置。此代理运行不需要任何 API Key。
+Authenticate through GitHub's normal sign-in flow. Do not put personal access tokens, DeepSeek keys, or other credentials in source files, URLs, documentation, or configuration. The runtime agent does not require an API key.
 
-`.gitattributes` 保持原始换行字节，避免 Windows 的自动换行转换使冻结源码哈希变化。`.gitignore` 排除了 `.venv/`、`.local/`、`outputs/`、数据库、压缩包、模型大文件及常见凭证文件。依赖和课程包按 README 重新准备，无需上传。
+`.gitattributes` preserves the original line-ending bytes so that automatic Windows line-ending conversion does not change frozen source hashes. `.gitignore` excludes `.venv/`, `.local/`, `outputs/`, databases, archives, large model files, and common credential files. Install dependencies and obtain the course package as described in the README instead of uploading them.
 
-根目录 `SHA256SUMS.json` 对应本次固定快照；后续修改文件后应更新快照清单及验证记录，再发布新版本，避免继续沿用旧版本结果。
+The root `SHA256SUMS.json` identifies this release snapshot. After modifying files, update the manifest and relevant verification records before publishing a new version. Do not attribute earlier evaluation results to a changed runtime without appropriate verification.
