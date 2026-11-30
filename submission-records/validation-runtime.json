@@ -1,0 +1,17 @@
+{
+  "variant": "v25-fast",
+  "split": "validation",
+  "interpreter": "Python 3.12.0 (base executable using the same virtual-environment packages)",
+  "cpus": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "workers": 4,
+  "prediction_seconds": 37.2265017000027,
+  "scoring_seconds": 35.33550330006983,
+  "total_seconds": 72.56200500007253,
+  "within_180_seconds": true,
+  "linux_address_limit_enforced": false
+}

@@ -1,0 +1,26 @@
+{
+  "platform": "Windows",
+  "sampled_process_tree": true,
+  "sampling_caveat": "Short-lived subprocesses may be missed; sampled CPU time is not complete accounting.",
+  "linux_resource_compliance_verified": false,
+  "profiles": {
+    "prediction": {
+      "exit_code": 0,
+      "wall_seconds": 69.692145200097,
+      "sampled_tree_peak_rss_bytes": 136900608,
+      "sampled_tree_peak_vms_bytes": 106483712,
+      "sampled_cpu_seconds": 42.984375,
+      "sample_interval_seconds": 0.2,
+      "source_profile_sha256": "30df63a93822ade9ccf701a42c24c7357c623d2ab80adb10c4ec5e0305713a72"
+    },
+    "scoring": {
+      "exit_code": 0,
+      "wall_seconds": 71.51588379999157,
+      "sampled_tree_peak_rss_bytes": 93036544,
+      "sampled_tree_peak_vms_bytes": 61681664,
+      "sampled_cpu_seconds": 17.953125,
+      "sample_interval_seconds": 0.2,
+      "source_profile_sha256": "8bd3ffea707755afca77e814a7b2d10e5b5b22eeb0119c693d46fbf3d76b2541"
+    }
+  }
+}

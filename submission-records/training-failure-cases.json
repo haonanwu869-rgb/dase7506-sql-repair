@@ -1,0 +1,41 @@
+[
+  {
+    "id": "train-8ad882f6888a5014",
+    "split": "train",
+    "question": "What is the sport with the most scholarship students?",
+    "incumbent_sql": "SELECT SportName\nFROM SportsInfo\nWHERE OnScholarship = 'Y'\nGROUP BY SportName\nORDER BY COUNT(*) DESC\nLIMIT 1;",
+    "incorrect_unified_selection": "SELECT sportname FROM sportsinfo GROUP BY sportname ORDER BY COUNT(*) DESC LIMIT 1",
+    "incorrect_candidate_cases": [
+      true,
+      false,
+      false
+    ],
+    "public_example_passed": true
+  },
+  {
+    "id": "train-169abfa716d27747",
+    "split": "train",
+    "question": "What are the ranks of captains that are both in the Cutter and Armed schooner classes?",
+    "incumbent_sql": "SELECT a.\"Rank\" FROM \"captain\" AS a WHERE a.\"Class\" = 'Cutter' INTERSECT SELECT a.\"Rank\" FROM \"captain\" AS a WHERE a.\"Class\" = 'Armed schooner'",
+    "incorrect_unified_selection": "SELECT captain.rank FROM captain JOIN ship ON captain.ship_id = ship.ship_id WHERE ship.class = 'Cutter' INTERSECT SELECT captain.rank FROM captain JOIN ship ON captain.ship_id = ship.ship_id WHERE ship.class = 'Armed schooner'",
+    "incorrect_candidate_cases": [
+      true,
+      false,
+      true
+    ],
+    "public_example_passed": true
+  },
+  {
+    "id": "train-8e8f5f32bf4bf6dc",
+    "split": "train",
+    "question": "List the names of aircrafts and the number of times it won matches.",
+    "incumbent_sql": "SELECT aircraft.aircraft, COUNT(*) FROM aircraft JOIN match ON aircraft.aircraft_id = match.winning_aircraft GROUP BY aircraft.aircraft",
+    "incorrect_unified_selection": "SELECT aircraft.aircraft, COUNT(*) FROM aircraft JOIN airport_aircraft ON aircraft.aircraft_id = airport_aircraft.aircraft_id GROUP BY airport_aircraft.aircraft_id",
+    "incorrect_candidate_cases": [
+      true,
+      false,
+      false
+    ],
+    "public_example_passed": true
+  }
+]

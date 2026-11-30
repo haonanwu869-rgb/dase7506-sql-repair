@@ -1,0 +1,244 @@
+{
+  "status": "complete",
+  "split": "train",
+  "n": 480,
+  "databases": 118,
+  "checked_public_passing_candidates": 1511,
+  "checked_candidate_coverage": 452,
+  "hard_negative_candidates": 351,
+  "hard_contrast_tasks": 156,
+  "training_pairs": 613,
+  "feature_count": 94,
+  "nested_oof": {
+    "original": {
+      "tasks": 480,
+      "baseline": 439,
+      "correct": 439,
+      "gained": 0,
+      "lost": 0,
+      "changed": 0
+    },
+    "unified": {
+      "tasks": 480,
+      "baseline": 439,
+      "correct": 424,
+      "gained": 2,
+      "lost": 17,
+      "changed": 97
+    },
+    "unified_hard": {
+      "tasks": 480,
+      "baseline": 439,
+      "correct": 440,
+      "gained": 1,
+      "lost": 0,
+      "changed": 6
+    }
+  },
+  "folds": {
+    "original": [
+      {
+        "fold": 0,
+        "databases": 26,
+        "tasks": 106,
+        "baseline": 103,
+        "correct": 103,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "fold": 1,
+        "databases": 24,
+        "tasks": 96,
+        "baseline": 84,
+        "correct": 84,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "fold": 2,
+        "databases": 18,
+        "tasks": 74,
+        "baseline": 70,
+        "correct": 70,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "fold": 3,
+        "databases": 26,
+        "tasks": 106,
+        "baseline": 96,
+        "correct": 96,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "fold": 4,
+        "databases": 24,
+        "tasks": 98,
+        "baseline": 86,
+        "correct": 86,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      }
+    ],
+    "unified": [
+      {
+        "fold": 0,
+        "databases": 26,
+        "tasks": 106,
+        "baseline": 103,
+        "correct": 103,
+        "gained": 1,
+        "lost": 1,
+        "changed": 14
+      },
+      {
+        "fold": 1,
+        "databases": 24,
+        "tasks": 96,
+        "baseline": 84,
+        "correct": 82,
+        "gained": 1,
+        "lost": 3,
+        "changed": 22
+      },
+      {
+        "fold": 2,
+        "databases": 18,
+        "tasks": 74,
+        "baseline": 70,
+        "correct": 67,
+        "gained": 0,
+        "lost": 3,
+        "changed": 8
+      },
+      {
+        "fold": 3,
+        "databases": 26,
+        "tasks": 106,
+        "baseline": 96,
+        "correct": 88,
+        "gained": 0,
+        "lost": 8,
+        "changed": 24
+      },
+      {
+        "fold": 4,
+        "databases": 24,
+        "tasks": 98,
+        "baseline": 86,
+        "correct": 84,
+        "gained": 0,
+        "lost": 2,
+        "changed": 29
+      }
+    ],
+    "unified_hard": [
+      {
+        "fold": 0,
+        "databases": 26,
+        "tasks": 106,
+        "baseline": 103,
+        "correct": 104,
+        "gained": 1,
+        "lost": 0,
+        "changed": 4
+      },
+      {
+        "fold": 1,
+        "databases": 24,
+        "tasks": 96,
+        "baseline": 84,
+        "correct": 84,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "fold": 2,
+        "databases": 18,
+        "tasks": 74,
+        "baseline": 70,
+        "correct": 70,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      },
+      {
+        "fold": 3,
+        "databases": 26,
+        "tasks": 106,
+        "baseline": 96,
+        "correct": 96,
+        "gained": 0,
+        "lost": 0,
+        "changed": 2
+      },
+      {
+        "fold": 4,
+        "databases": 24,
+        "tasks": 98,
+        "baseline": 86,
+        "correct": 86,
+        "gained": 0,
+        "lost": 0,
+        "changed": 0
+      }
+    ]
+  },
+  "cluster_bootstrap_difference_pp_95": {
+    "unified": [
+      -4.83244247065915,
+      -1.4613778705636742
+    ],
+    "unified_hard": [
+      0.0,
+      0.628930817610063
+    ]
+  },
+  "train_gate": {
+    "unified": false,
+    "unified_hard": true
+  },
+  "all_train_tuning": {
+    "penalty": 1.0,
+    "margin": 2.0,
+    "tasks": 480,
+    "baseline": 439,
+    "correct": 440,
+    "gained": 1,
+    "lost": 0,
+    "changed": 5
+  },
+  "fit_seconds": 6.189361699973233,
+  "test_run": false,
+  "validation_run": false,
+  "default_changed": false,
+  "scope": "Only incremental final selector evaluation. Frozen joint learned artifacts may have seen all official TRAIN; their full training provenance is unavailable. This is not an end-to-end unseen-database generalization estimate.",
+  "training_recommendation": "unified_hard",
+  "runtime_audit": {
+    "unified": {
+      "tasks": 480,
+      "all_prefixes_identical": true,
+      "tool_budgets_unchanged": true,
+      "runtime_choices_match_fit": true,
+      "official_correct": 424,
+      "audit_seconds": 240.4940556999063
+    },
+    "unified_hard": {
+      "tasks": 480,
+      "all_prefixes_identical": true,
+      "tool_budgets_unchanged": true,
+      "runtime_choices_match_fit": true,
+      "official_correct": 440,
+      "audit_seconds": 69.24144800007343
+    }
+  }
+}

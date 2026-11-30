@@ -1,0 +1,19 @@
+{
+  "source_commit": "29ad5403bb77d71b05e757226b604a45cb134c32",
+  "created_utc": "2026-11-30T06:16:19.862802+00:00",
+  "additional_files_sha256": {
+    "outputs/test-score.json": "d9b82ed122b99b11b02adcb76db537097068ea3bdb8191e037826e7c45d21010",
+    "outputs/test.json": "c0435e1c2a909e8ce1209c5fdd23e0804c0c209d01ae1d0453721b71ea6fbb5c",
+    "REPORT.md": "a53f859256b115836083cf9d1fc9830a0130eeab8aeb9fb7d76ec205fee289c1",
+    "REPORT.pdf": "7a3c5410ead3638d1608cdb6e39beb9b6c7fce1178f34494b8693a40d2928517",
+    "scripts/check_submission.py": "910cab1902c45ab1eef0440bfb42259b4963edf9bf5122a99ef5257a573cd407",
+    "SHA256SUMS.json": "70ffdb35290a795365dee86f3e2b183c38bb7cb7dcbe67ca1dadfdc4858eda8f",
+    "submission-records/selector-comparison.json": "881e89a8c376d5568df5b977c4e25bd3395010f1ddaa7bb1ae3540333f25eeba",
+    "submission-records/selector-training.json": "23e736e61897d4cf97275df539d34e278173a7d160b13466ed6259adf3280c30",
+    "submission-records/test-resources.json": "bb91c26063fad670f99ee0beab4369d3d6cca2c2c95ed5a0550ab236f546f173",
+    "submission-records/training-failure-cases.json": "d3ab4de521c5cbb26fde1d312c3b62a5dfbdb0187556719a29775fa1295c4205",
+    "submission-records/validation-runtime.json": "b66234672a1ddeb9e8c7e1234ec2ea9d93ab99f055cd96e6ee41b0e96475d83b",
+    "submission-records/validation-score.json": "59e4907f39f8a586881bcaec001fb3b45335f56ecf2f4edfcd066660b5777309",
+    "SUBMISSION.md": "69e9c65fb15bdeb4405686ad251b5d49446e59e23e7c81b077404f55c8b19f1f"
+  }
+}
