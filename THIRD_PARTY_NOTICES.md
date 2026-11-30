@@ -2,13 +2,13 @@
 
 ## Project-authored Joint implementation
 
-The DASE7506-MP3-joint foundation was developed by this repository's author on another computer and later transferred here for continued development. This includes the original Joint controller, `repair/`, and associated modules and assets. The author clarified this origin on November 30, 2026. The Joint foundation should not be described as a third-party implementation merely because it was imported from another local directory.
+The DASE7506-MP3-joint foundation is project-authored code, including the original Joint controller, `repair/`, and associated modules and assets. Third-party components are documented separately below.
 
-`base_sha256` in `provenance/inherited-source.json` records the earlier Joint snapshot. The historical filename and snapshot terminology describe continuity between versions, not a different author. The release includes runtime assets and evaluation records; it is not a complete archive of all development and training on the other computer.
+`base_sha256` in `provenance/inherited-source.json` records an earlier Joint source snapshot for version tracking. The release includes runtime assets and evaluation records, but not the complete development and training archive.
 
 ## Separately imported files in `agent/peer_rules/`
 
-During subsequent integration, 21 modules now present in `agent/peer_rules/` were imported and adapted from [Selectoup/dase7506-mp3](https://github.com/Selectoup/dase7506-mp3), supplied as `dase7506-mp3-main.zip`. Their source and adapted hashes were checked against that archive. This notice applies to those specific files, not to authorship of the Joint foundation or the entire project.
+The 21 imported modules in `agent/peer_rules/` originate from the `dase7506-mp3-main.zip` source archive of [Selectoup/dase7506-mp3](https://github.com/Selectoup/dase7506-mp3). Their source and adapted hashes were checked against that archive. This attribution applies specifically to those files.
 
 Historical source archive SHA-256:
 

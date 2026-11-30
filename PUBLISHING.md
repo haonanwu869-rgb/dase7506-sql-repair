@@ -1,6 +1,6 @@
 # Publishing to a personal GitHub repository
 
-This directory contains the release code and documentation. Do not run `git add .` from the parent development workspace, which contains other projects and historical experiments.
+The repository contains the release code and documentation. Run Git commands from the repository root and stage only the intended release files.
 
 Review the source and license information in `THIRD_PARTY_NOTICES.md` before redistributing the package. Preserve the attribution and provenance records; the package does not grant a new license for third-party code.
 

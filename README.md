@@ -187,23 +187,23 @@ The output directory must not already exist, protecting previous results. A test
 
 On Windows, the launcher invokes the base Python executable associated with the virtual environment and supplies the same environment's dependency paths to reduce SQL worker startup overhead. On Linux, it sets an inherited 2 GiB `RLIMIT_AS` limit. Implementing this limit does not establish that a full Linux resource evaluation has passed.
 
-The reported runtime below 180 seconds is for 240 test tasks, not 480 training tasks. Packaging used training-only checks; no new test evaluation or parameter selection was performed. Documentation updates do not change the agent, weights, SQL behavior, or reported evaluation results.
+The reported runtime below 180 seconds is for 240 test tasks, not 480 training tasks. Packaging verification used training-only checks and preserved the evaluated agent code, weights, and SQL behavior.
 
 ## Project authorship and release scope
 
-The Joint foundation is the repository author's own implementation, originally developed on another computer and subsequently continued in this workspace. The current release combines that foundation with the later feedback-memory, candidate-selection, and runtime work described above. References to an earlier source snapshot in the provenance records describe version history, not third-party authorship of Joint.
+Joint is the project's original SQL repair implementation. The v25 release integrates feedback memory, candidate selection, and runtime optimizations with the Joint foundation. Provenance records identify source versions and component-level attribution.
 
 This repository contains the current v25 implementation, required assets, and reproducibility records. Earlier LoRA adapters, unrelated experimental entry points, course data, credentials, and historical per-task predictions are excluded. Component-level code attribution is recorded separately in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Related work and technical references
 
-The following papers provide methodological context for the techniques used or explored in this project. The connections below do not claim that the project reproduced each paper's algorithm or that every paper was consulted during the original implementation. These references also do not replace component-level source attribution.
+The following papers provide methodological context for the techniques used or explored in this project. The connections describe related methods, not exact algorithm reproductions or code provenance. Component-level source attribution is documented separately.
 
 | Reference | Connection to this project |
 |---|---|
 | Yao et al., [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) (2023) | Context for interleaving decisions, tool actions, and observations. v25 uses a programmed controller rather than a live LLM generating ReAct reasoning traces. |
 | Wang et al., [Robust Text-to-SQL Generation with Execution-Guided Decoding](https://arxiv.org/abs/1807.03100) (2018) | Context for using SQL execution to reject faulty candidates. This agent checks complete candidate queries under a tool budget rather than executing partial programs during neural decoding. |
-| Madaan et al., [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) (2023) | Related work on iterative feedback and revision. Here, the repair loop uses actual SQL tool observations rather than an LLM serving as its own feedback provider. |
+| Madaan et al., [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) (2023) | Related work on iterative feedback and revision. The v25 repair loop uses actual SQL tool observations rather than an LLM serving as its own feedback provider. |
 | Burges et al., [Learning to Rank using Gradient Descent](https://www.microsoft.com/en-us/research/publication/learning-to-rank-using-gradient-descent/) (2005) | Background for pairwise probabilistic ranking. The added selector uses a regularized linear residual with a pairwise logistic loss; it is not a reproduction of the paper's neural RankNet experiments. |
 | Kim and Rush, [Sequence-Level Knowledge Distillation](https://arxiv.org/abs/1606.07947) (2016) | Related work for the earlier teacher-to-student experiment. Verified teacher-generated SQL sequences serve as hard training targets; this project did not reproduce the paper's machine-translation experiments or use teacher probability distributions. |
 | Hu et al., [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685) (2021) | The parameter-efficient adaptation method used in the earlier Qwen3-0.6B experiment: freeze base weights and train low-rank A/B matrices. That adapter is not used by the current v25 runtime. |

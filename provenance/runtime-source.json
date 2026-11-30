@@ -91,7 +91,7 @@
   },
   "omitted": [
     "plus-config.json (different experimental default)",
-    "historical status notes; retained in development workspace",
+    "historical status notes (not part of the release)",
     "proof_joint.py",
     "routed_joint.py",
     "semantic_features.py",
