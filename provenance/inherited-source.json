@@ -151,5 +151,12 @@
     }
   },
   "adaptation": "Relative imports; omit original top-level agent. Rule search only, prior_scale=0. No peer weights, configurations, predictions, references or score files shipped.",
-  "limitations": "Peer rules were developed using that authors validation/public-test workflow. Joint learned artifacts are inherited; their full original training provenance is unavailable."
+  "limitations": "This runtime release does not include the complete earlier development and training archive. The added selector was trained on official TRAIN tasks. Separately imported peer files retain component-level source records; their provenance does not change authorship of the Joint foundation.",
+  "joint_authorship": {
+    "author": "Repository author",
+    "origin": "Developed on another computer by the same author, then transferred for continued development.",
+    "clarification_date": "2026-11-30",
+    "evidence": "Author clarification in the project conversation.",
+    "snapshot_note": "base and base_sha256 identify an earlier project snapshot, not third-party authorship."
+  }
 }

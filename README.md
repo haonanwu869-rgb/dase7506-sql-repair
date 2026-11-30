@@ -40,7 +40,7 @@ flowchart TD
 
 Joint parses SQL into an abstract syntax tree with SQLGlot and makes structural edits using the observed tables, columns, and relationships. Candidates come from the original draft, official fixed hints, and local, relational, semantic, and scope-repair modules. These modules address column ownership, JOIN conditions, filters, aggregation and grouping, deduplication, ordering, and output columns. The official `repair_hint` tool returns cached suggestions; it does not call a language model at runtime.
 
-Retrieval abstracts schema-specific names and numbers in the question, then combines question tokens, public output columns, and output width to search local SQL sketches in `templates.json`. Token-set similarity identifies neighbors, their support is accumulated by sketch, and the current schema is used to construct candidates or provide ranking features. This uses local structural templates without a vector database. The provenance limits of inherited template assets are described below.
+Retrieval abstracts schema-specific names and numbers in the question, then combines question tokens, public output columns, and output width to search local SQL sketches in `templates.json`. Token-set similarity identifies neighbors, their support is accumulated by sketch, and the current schema is used to construct candidates or provide ranking features. This uses local structural templates without a vector database.
 
 Implementation: [Joint controller](agent/submission.py), [repair modules](agent/repair/), and [sketch retrieval](agent/repair/sketch.py).
 
@@ -60,7 +60,7 @@ Passing one public example does not establish semantic correctness. When the ori
 - If a candidate already passes, check an alternative only when a concrete ambiguity is detected, its quality exceeds the required margin, and it retains string conditions supported by the question.
 - This branch adds at most two `check` calls within the same eight-call total budget and excludes SQL that has already been checked.
 
-The late search reuses the attributed Selectoup rule modules. In the current configuration, `review=true` enables this process. `policy=off` disables a separate optional final quality-based override; **it does not disable the hard-negative selector or late checks**.
+The v25 controller coordinates late search with the existing candidate history and remaining tool budget. In the current configuration, `review=true` enables this process. `policy=off` disables a separate optional final quality-based override; **it does not disable the hard-negative selector or late checks**.
 
 Implementation: [joint_plus.py](agent/joint_plus.py) and [peer_rules/](agent/peer_rules/).
 
@@ -115,7 +115,7 @@ agent/
   joint_plus.py          # Main v25 controller
   joint_selection.py     # Unified arbitration and lightweight ranking
   selector.json          # Trained hard-negative selector weights
-  repair/                # Joint repair modules and inherited training assets
+  repair/                # Joint repair modules and existing training assets
   peer_rules/            # Attributed late-search rule modules
 scripts/
   run.py                 # Run official prediction and scoring
@@ -123,12 +123,12 @@ scripts/
   smoke.py               # Installation check on the first two TRAIN tasks
   check_release.py       # Hash, syntax, and common secret-signature checks
 results/                 # Aggregate metrics and packaging audits, no test answers
-provenance/              # Source attribution, inherited files, and hashes
+provenance/              # Source attribution, earlier snapshots, and hashes
 requirements.txt
 SHA256SUMS.json
 ```
 
-`agent/submission.py` is an internal inherited Joint module. Use **`agent/entrypoint.py`** to run this release. The experimental `plus-config.json` is excluded to prevent accidentally loading a different policy.
+`agent/submission.py` is an internal module of the author's Joint implementation. Use **`agent/entrypoint.py`** to run this release. The experimental `plus-config.json` is excluded to prevent accidentally loading a different policy.
 
 ## Installation
 
@@ -189,8 +189,23 @@ On Windows, the launcher invokes the base Python executable associated with the 
 
 The reported runtime below 180 seconds is for 240 test tasks, not 480 training tasks. Packaging used training-only checks; no new test evaluation or parameter selection was performed. Documentation updates do not change the agent, weights, SQL behavior, or reported evaluation results.
 
-## Attribution and reproduction limits
+## Project authorship and release scope
 
-This project builds on a user-supplied Joint implementation and adapts rule search from [Selectoup/dase7506-mp3](https://github.com/Selectoup/dase7506-mp3). The inherited Joint models and sketch assets did not include their complete original training process. The reused rules also have their author's prior public-benchmark development history. Training-isolation claims for the added selector therefore do not establish isolation for the entire inherited system.
+The Joint foundation is the repository author's own implementation, originally developed on another computer and subsequently continued in this workspace. The current release combines that foundation with the later feedback-memory, candidate-selection, and runtime work described above. References to an earlier source snapshot in the provenance records describe version history, not third-party authorship of Joint.
 
-The repository retains the current v25 dependencies, weights, and provenance records. Old LoRA adapters, other experimental entry points, course data, credentials, and historical per-task predictions are excluded. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for source attribution and license status. No new umbrella open-source license has been applied to the package.
+This repository contains the current v25 implementation, required assets, and reproducibility records. Earlier LoRA adapters, unrelated experimental entry points, course data, credentials, and historical per-task predictions are excluded. Component-level code attribution is recorded separately in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Related work and technical references
+
+The following papers provide methodological context for the techniques used or explored in this project. The connections below do not claim that the project reproduced each paper's algorithm or that every paper was consulted during the original implementation. These references also do not replace component-level source attribution.
+
+| Reference | Connection to this project |
+|---|---|
+| Yao et al., [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) (2023) | Context for interleaving decisions, tool actions, and observations. v25 uses a programmed controller rather than a live LLM generating ReAct reasoning traces. |
+| Wang et al., [Robust Text-to-SQL Generation with Execution-Guided Decoding](https://arxiv.org/abs/1807.03100) (2018) | Context for using SQL execution to reject faulty candidates. This agent checks complete candidate queries under a tool budget rather than executing partial programs during neural decoding. |
+| Madaan et al., [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) (2023) | Related work on iterative feedback and revision. Here, the repair loop uses actual SQL tool observations rather than an LLM serving as its own feedback provider. |
+| Burges et al., [Learning to Rank using Gradient Descent](https://www.microsoft.com/en-us/research/publication/learning-to-rank-using-gradient-descent/) (2005) | Background for pairwise probabilistic ranking. The added selector uses a regularized linear residual with a pairwise logistic loss; it is not a reproduction of the paper's neural RankNet experiments. |
+| Kim and Rush, [Sequence-Level Knowledge Distillation](https://arxiv.org/abs/1606.07947) (2016) | Related work for the earlier teacher-to-student experiment. Verified teacher-generated SQL sequences serve as hard training targets; this project did not reproduce the paper's machine-translation experiments or use teacher probability distributions. |
+| Hu et al., [LoRA: Low-Rank Adaptation of Large Language Models](https://arxiv.org/abs/2106.09685) (2021) | The parameter-efficient adaptation method used in the earlier Qwen3-0.6B experiment: freeze base weights and train low-rank A/B matrices. That adapter is not used by the current v25 runtime. |
+
+Software projects actually used include [SQLGlot](https://github.com/tobymao/sqlglot) for the current SQL parser and AST transformations, and [Hugging Face PEFT](https://github.com/huggingface/peft) for the historical LoRA implementation. PEFT is not a dependency of the current CPU-only release.

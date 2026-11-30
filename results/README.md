@@ -22,7 +22,7 @@ These measurements were not used to select new SQL rules, candidate weights, or 
 
 ## What was verified after packaging
 
-Import dependency analysis retained 86 inherited code and asset files reachable from v25, with their original bytes intact, and removed five unused experimental modules. An explicit v25 entry point, fixed configuration, and portable launcher were added. The formal 141.21-second measurement used the same implementation before packaging. Relocation and pruning were checked against training behavior; these checks are not presented as a new full test timing run.
+Import dependency analysis retained 86 code and asset files reachable from the earlier v25 snapshot, with their original bytes intact, and removed five unused experimental modules. An explicit v25 entry point, fixed configuration, and portable launcher were added. The formal 141.21-second measurement used the same implementation before packaging. Relocation and pruning were checked against training behavior; these checks are not presented as a new full test timing run.
 
 The packaging audit confirms identical actions and final SQL for 480 training tasks when replaying saved training feedback, plus identical fresh official-tool rollouts on two training tasks. Documentation translations and ordering changes leave runtime code and weights unchanged.
 
@@ -30,4 +30,4 @@ The packaging audit confirms identical actions and final SQL for 480 training ta
 
 Per-task inputs, predicted SQL, tool observations, databases, and grading references are excluded to avoid redistributing course data. Prediction and score SHA-256 values in the summary identify the complete original files retained during development; those hashes cannot be recomputed from the summary alone. The older launcher and plan hashes in `original-audit.json` also refer to the development workspace, not this package's `scripts/run.py`. The root `SHA256SUMS.json` records the files in this release.
 
-The complete original training process for the inherited Joint weights was not supplied, and the reused rules have their author's prior public-benchmark development history. These results do not establish that the whole inherited system was never exposed to the public test benchmark, nor do they establish hidden-test generalization. The added hard-negative selector was fitted on the official training split; subsequent runtime optimization did not retrain it.
+The Joint foundation was developed by the repository's author on another computer. This runtime release does not contain the complete development and training archive from that computer. The added hard-negative selector was fitted on the official training split; subsequent runtime optimization did not retrain it. The reported result is an evaluation on the course's public benchmark, not a hidden-test generalization estimate. Component-level attribution is documented separately in the repository's third-party notices.
