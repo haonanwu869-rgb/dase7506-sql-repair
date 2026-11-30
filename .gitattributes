@@ -1,0 +1,2 @@
+# Preserve frozen runtime bytes and hashes on Windows as well as Linux.
+* -text

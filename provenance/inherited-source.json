@@ -1,0 +1,155 @@
+{
+  "base": "outputs\\v21-joint-evaluation\\source\\submission",
+  "base_sha256": {
+    "arbitrate.py": "87182a65e31508de73c1c6bc2dd37faa972f80dd1de8e37fdb530cf06c4f22e7",
+    "belief.py": "11de9bd4186b5bdd21faaa4cab81b973ec02c0d6996c9c3bed77dd88778c5c7f",
+    "collisions.json": "48821cb9466436c6e3604e7551435d43bfc276e9734e392c8c7f89560754f547",
+    "compiler.py": "35c112614847b9658929be56aefd5f80429c1c035c3f4ba650bce689963bb13c",
+    "config.json": "3e37afef2f55236bfaf5e67d659695d3267623c19dac31bfa0b1ff47edca7cc3",
+    "count_extreme.py": "66b11e0349e3c2ef45385f6c7014b70af1522393986d215349835ae40e8ed8e2",
+    "deltas.json": "630b5772500ed30e43233b3a59b1312276d27a1df339168c35ec36925680665a",
+    "deltas.py": "7381f61864c0b5969288f75e525f67ac6226411e00059db6c5d382109d8cdd21",
+    "evidence.py": "4b37ca337a02c160eae21835cead2f7da267413d069f66422a41731ab49f7022",
+    "fallback.json": "5bf995def8b2d98bbf68e3a69b918a587f492cea292887c0f9e8a95c9acd36cd",
+    "fallback_agent.py": "7f76a98f8cb7ec97ad30dd6f29a57d642ccd3610eb5ab6985bb408dd6bd28e58",
+    "feedback_search.py": "08ee57827b5022bee8a78fb46c1ca64af84a317700d806b3f969c8873b8dd56c",
+    "frequency_controller.py": "7de74528515d0d7b454675b5c1efff705b4a9ada740ba98ffd5b9125b7f4baf2",
+    "graph_edits.py": "98c4c0569728f1f3e6240c475582a911d83ddbf484274019974ab354c641c61d",
+    "grounded.py": "d747298f4786851b980031cc50920cd75a2b6c6b26c7392a0a0e0508803f1a4d",
+    "live_repair.py": "365f19dfad17cd10aec19352d7b3751c4b43688a6062ccf057602a220d8f11ee",
+    "local_controller.py": "df0f19b35abde1566349a797de5875148e75309e57d288d7dfc784d81b10e838",
+    "paths.py": "d0c7a6fbcb677c5c8a51d21a2c3a0e7c5414c697c5bbb438086a55d9ebf4354b",
+    "plain.json": "d7e3af05e91649d401e6e720fe9ffcec65956438de6bc3617d564d96a59f1a7a",
+    "plain_agent.py": "b5e967742fd78e13b5907ec1e01ebd13363d00c37e9961a5233ae6d97b16d2a9",
+    "predicate_scope.py": "58ffbca2899d8eff3a95ba33ed7d92bf2afb93300a7765a0b88902fa565ffc01",
+    "priority.py": "a438c38b4d45893334f6007e0f1a8a4e826e7872a5bc1f328142432662113f03",
+    "roles.py": "34481c15cd6a7af72f30a96aba0a3aaa368ee4856bdde798f0fc86b12af0147b",
+    "scopes.py": "6980e4a5f7634f9e5bb59c76f58dbcd4b8286a7096a5f1ddbcdf101291023d43",
+    "scope_controller.py": "a6bf9a6925faf1ae92c1562a6281a3721ee047c5dd0ce043bd34d0f9f5a86d9b",
+    "scope_repair.py": "5bf688d6b95c1fc5b8b37437745b9e4af781fe8b7933760d03d5f5116cf9c7d3",
+    "search_model.json": "486e44294b5440e562ca22b27c7e9b54f4ce08ea45ec9188dc9a15eb67ecce8c",
+    "semantic_grounded.py": "4dcee993dbfbe592c1d28f3fbcd492dc63e5d49567f9985208a0439310b969b3",
+    "semantic_priority.py": "c67d79fc2a7de937d83d9e23d12db646a6cd4988fbe337badabe3613ea6b8bc7",
+    "semplan.py": "ea3f920494b1076c6bfff24dae5d95715e7faa9d5a7f4e607338943dbfc82285",
+    "staged.py": "9efa970bba681d1fbda73a7303f991a05acfb94d2673d5e59c3a484b633b1b4d",
+    "submission.py": "62c86fd466ad3e26c03911192cd3f32d15f61e9fea34b922dac320107e98c915",
+    "transforms.py": "c70fe858bba0389baa8f1d8bbf5d539df8a7c883284662574922dc746cce10e1",
+    "repair\\conditional.py": "089d1dd505a22ffb2fb0f0045cfa7213cd63cb6e54af38825a431c88e6528935",
+    "repair\\controller.py": "6d9bbd07e766ceb1e37da8050470bc80a14de81c9573ec6d0781d8ac28cad152",
+    "repair\\duel.json": "eb68a371164a57bab00de3062d0d7351d55db459a11cd9af986e0b234761243a",
+    "repair\\duel.py": "9e99c3b3efcdfafe425d150dd3cf2b516f67560b9595689f279b65538d54ec27",
+    "repair\\edits.py": "f35c1aa1359f08aab0b6d2eaf5b9f7c2599ad6f32866c3b088a5123c6cfb1dcc",
+    "repair\\exploration.py": "78cdc81aceba2099c99c4b2e48fd6e2776eff9496dc1950fb3b423331c93f407",
+    "repair\\grounding.py": "0563f57f9f8a406f0ab08e7582a2c8180033d2a513d9ffda0ab8e0140d283294",
+    "repair\\intent.json": "aa2c7395e8a58477a63290c2f164a6cc084ab59068c6ab4488e1e3a6777ee249",
+    "repair\\intent.py": "e734d0ed3b0023800a5178ec6cddbf8ac375a271f7f0e5e64610a5f0447c6afb",
+    "repair\\judge.json": "1bcbdf500f7eb144409b71691767c32481c95885bd618bbeb352775ec062a334",
+    "repair\\judge.py": "198b115e14b5cc2dc60825bca342fefbabc62ec364bc3868f431b05911bd1ff1",
+    "repair\\linker.py": "3c03e826940f8c1be6b169282319e10179a2259cc374aff2749a2d7a30c546a7",
+    "repair\\policy.json": "26753c175675f09b02af20d82e56e8b7601c65f9615294cc89dd1f69469a629f",
+    "repair\\preferences.json": "6d4a30973a9c6776cf9804ab927a4222a60fee358e88846d683bff4fefaa3cbb",
+    "repair\\preferences.py": "c060c7ecd9dfaf4f1ac7d1c809b6be6741c50bd63fd29c5f96d3b2d6de231fee",
+    "repair\\rank.json": "2215f47719f3b7a8923ad6702c398d02120a735b6f8ac65be18bb38173ed9307",
+    "repair\\rank.py": "74e27368fcf2180531f802fbaecceb01fdb6020ddd4127552068c173250556a2",
+    "repair\\relational.py": "ec5dd4f1edbf7e0ec8e5df686bc8fe6fc497075cb4c99c916d5a3105149fcf0f",
+    "repair\\search.py": "926b40d4fc5e2b1839b1d341daad9946822babf0596785bf692a9ed83699b35b",
+    "repair\\semantics.py": "44e8daa47c40f0138c09ce4f47ebb62ad4c7ac2976282c6dbecf9aa8b47d7604",
+    "repair\\sketch.py": "0ab094e4d18d32dcda4904b5e8171c4ece408796f8cc6ce8b530e0b39cd0c57c",
+    "repair\\structure.json": "ed1ed09193bbd31c23b1250de168d7b549fc8f80b576ffe5946058fb05b098e9",
+    "repair\\structure.py": "37f138f90a99ccbc3fb184d1319be0b1b594610d3d5d51feadecb2962985330b",
+    "repair\\synthesis.py": "7e2c3153763086ded003078acc34c37db7482ee863a57b19923522f4df05cb07",
+    "repair\\templates.json": "79518c4f69a3c8cb6d6b1c74188470cb43a9914575b16233d3bbb96383cf10c2",
+    "repair\\verification.py": "1edf6cd5819c6d412b3a37bf4c58a5a8ef433d0d1fab666f2817ec9fbcc935e0",
+    "repair\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "peer_archive_sha256": "8d10eaa9981fe9d36359deebfb4d2c465554113d5925c8587961cf795507a304",
+  "peer_project": "https://github.com/Selectoup/dase7506-mp3",
+  "peer_files": {
+    "clause_plans.py": {
+      "source_sha256": "0868e6f07cd56ecbbac865d59a350967429a2a286c2603cc5ac0c3028c454122",
+      "adapted_sha256": "44915759f1a9e9543624791b8855aaac60344d46c72fc56b4cc6a97a2c697449"
+    },
+    "cue_edits.py": {
+      "source_sha256": "3f90ba3c739c7eb9a649db064da9fd9d2e0e9ee070713e4d8b66f977b410c381",
+      "adapted_sha256": "eafd4d10784b0e376327d2152dd648349972b36e245f71d3f9a98b48c60446ba"
+    },
+    "domain_search.py": {
+      "source_sha256": "5df7bfafa9cf7719bdf3dadef95db11cc6521c581b58c6f616779a185c8a81ed",
+      "adapted_sha256": "176f1db78bd8cc4b39c5ac289b3fc0b6f3263afa53f1ab10fa7cd39d38366ea7"
+    },
+    "evidence.py": {
+      "source_sha256": "c6d723ef17d4e617552d648a3a143019f39614399804e2c89def4eb2ef5735ec",
+      "adapted_sha256": "2330942e3d341ea15bc9794d329dcfb952461574aee17b91136e060b2d948929"
+    },
+    "feedback_edits.py": {
+      "source_sha256": "585544ab981c831ac145aaf3ff8c3d730910244363df3ff4bfb63e1855b44aac",
+      "adapted_sha256": "20cef6ba4a19254281cdd99a9d8994818c483a2344d6808ffe9064c83646da20"
+    },
+    "grain_plans.py": {
+      "source_sha256": "c6948c4a27a15e567eec82fe9d7966a1b8679af14fd2f0e84a7b2595e5855a70",
+      "adapted_sha256": "792944e3cd744292217c9502fbf4cc273db6a57a94935b4971b20669361c8224"
+    },
+    "intent_prior.py": {
+      "source_sha256": "7c037bb8ed5badcd1f9df6b8e62917569d68d57a54cae11fbfaecb35280ce0ae",
+      "adapted_sha256": "fa42ea7629e816bf77b123bd1db89bad00c6eab72bee0c384fb76886607580b2"
+    },
+    "literal_lookup.py": {
+      "source_sha256": "310b536f856977dcc6fe5d1b83b2980c7db5cd6fa53c51ecc8f56df2c55ad15b",
+      "adapted_sha256": "8c73628d232639bc3d9c2627e206ff0866195dcab4c266cea1039078966e6e77"
+    },
+    "measure_plans.py": {
+      "source_sha256": "7ff56f12971fcac61bf6e59a11a2c4e93b9455682bc91688fb2ed9fc42ee322c",
+      "adapted_sha256": "5f23b88560200e903e8e1cad2085c431fa2ec9055ca2d38ffe20ba8c98571691"
+    },
+    "monotone.py": {
+      "source_sha256": "d4ba6652c4efe84a32990cbbfb95055cf8a41c39790215c9c8ec3d7c9581f09d",
+      "adapted_sha256": "9ffc04cc088b8d493f6969c5896477f0d764eeaf8bea5b938e654f358ce3f606"
+    },
+    "precision_edits.py": {
+      "source_sha256": "12e09446befe589023d4bc974b4afa5826c19e55f224a92f45a2c3a5d9036bed",
+      "adapted_sha256": "9b914d8522627bff00c2d2ee7ae3a573e34b758b02b083ad5960babb0c1c9375"
+    },
+    "predicate_edits.py": {
+      "source_sha256": "bf742f69b2e6f3c2ab884e016d734f553f4d2825e621c7ac5b00ef601b545cd3",
+      "adapted_sha256": "158b80d3dc218b34ea6a41012f3d680890c5a2775028ae2da86ac7a74f40ac3a"
+    },
+    "query_plan.py": {
+      "source_sha256": "44d25ab52d32bf62c477beaa7bc6cf7bc9f4f6dd6c546de519aae6af622ab07e",
+      "adapted_sha256": "ea7ca9db478a1ee291a88560182dd724ce847129e5bff401d0a5487ceeb3fd17"
+    },
+    "recovery.py": {
+      "source_sha256": "7fdce17fcded5a00f9b4f0377349224a65f1dfd1c6dbe9ec4ed09c142fa18956",
+      "adapted_sha256": "eff04b5aef71c21c543a685a16fd11d15e6ad1929ea856a90add450b912e1d70"
+    },
+    "relational_edits.py": {
+      "source_sha256": "2516b8185999778a3cbcec0f583a828694d9d3fda137e6a35a3bfd117472e1c9",
+      "adapted_sha256": "6b90f5637555e33df9add658167d2ec9ac6a25dc860bd766ec5485421a8acbc0"
+    },
+    "relationship_score.py": {
+      "source_sha256": "add431d3f2bc656b9e438ed5e72bea4e9fdc87d05f2c44fbbc2269b1499a68f9",
+      "adapted_sha256": "e0f425a552d823d49642d1fa6cabea084e6211dcb3756ecb42cec5a1ae1e76b5"
+    },
+    "repair_sql.py": {
+      "source_sha256": "79b6c6afe837028f2364ad458879e19951a87f39bd76fcd9b70e644bac0f4e3b",
+      "adapted_sha256": "ae5a0cfa23c200fbc89a61d68f623263c7a8e6676f7915d366dc363c05c6ed36"
+    },
+    "search_memory.py": {
+      "source_sha256": "c79f382e9887f4c299aef727c9960479a84b3b4cff025c1632b980535ce9911e",
+      "adapted_sha256": "b1f21a88985913d229e154e551ebc1acbca0322254e7a4b3150ed0911f1eaa48"
+    },
+    "semantic_sql.py": {
+      "source_sha256": "61899a6801b8ba40debc7ee24e732ee287491d3caa174d7d9dbee4d3980505f2",
+      "adapted_sha256": "76dc4784544ae01b2c94ac09acf7dee45c2a45aa9494de6b0c65961e10f1faa8"
+    },
+    "value_probe.py": {
+      "source_sha256": "57100c9ac69faba2cbdcdacdfb2b6b0c42af1c21e91529881296eea9c390db96",
+      "adapted_sha256": "43cb9b67581e3bddcf3e66a85e45b9c14174b3006e53abc85ccf590bdad7e587"
+    },
+    "submission.py": {
+      "source_sha256": "7a642d3612edbf484eefeac72b0edd2c6a8359dc3682f8427369a39c84d454b1",
+      "adapted_sha256": "d5cb3a9d00c702fc727c50dca11a51e9678049def959520ab5c509b6df3adade"
+    }
+  },
+  "adaptation": "Relative imports; omit original top-level agent. Rule search only, prior_scale=0. No peer weights, configurations, predictions, references or score files shipped.",
+  "limitations": "Peer rules were developed using that authors validation/public-test workflow. Joint learned artifacts are inherited; their full original training provenance is unavailable."
+}

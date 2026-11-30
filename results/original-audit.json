@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "frozen_files_verified": 213,
+  "changed_inherited_source_files": [
+    "joint_plus.py"
+  ],
+  "train_exact_sql_and_trace_matches": 480,
+  "topology_train_exact_matches": 48,
+  "test_exact_sql_and_trace_matches": 240,
+  "same_per_question_grading": true,
+  "scoring_cases": 720,
+  "correct": 198,
+  "n": 240,
+  "total_seconds": 141.20802900008857,
+  "within_180_seconds": true,
+  "cpus": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "workers": 4,
+  "previous_attempt_seconds_retained": 189.0459259999916,
+  "test_labels_used_to_change_sql_algorithm": false,
+  "linux_resource_compliance_certified": false,
+  "audit_executes_sql": false,
+  "launcher_sha256": "02fc0055be60e1a28e051672d2c1cc8704753f8a8fbb2277a539ba7828d10fbf",
+  "plan_sha256": "50c1a3dcdaa37d6cd88d6ca719914cdab13a3358a5f63e4bec5a9ba564a6a60c",
+  "summary_sha256": "6312651f6d8f75c5449fdd9a1704c91c9b09ca97a0f43ec2ca7cd0a878d281ef"
+}
